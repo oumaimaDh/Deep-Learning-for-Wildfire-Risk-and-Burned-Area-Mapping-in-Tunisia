@@ -147,7 +147,7 @@ Result: VIIRS 57,879 raw detections reduced to 19,753; MODIS 7,488 reduced to 6,
 - [x] Burned-area maps, technical report ([REPORT.md](REPORT.md)) and interactive maps
 
 **Phase 6: Strengthening the study** (in progress, target: end of summer 2027)
-- [ ] Random vs spatial vs time-based cross-validation for the risk model, to measure how much a random split flatters it (`src/cv_random_vs_spatial.py`)
+- [x] Random vs spatial vs time-based cross-validation for the risk model, to measure how much a random split flatters it (`src/cv_random_vs_spatial.py`)
 - [ ] Sentinel-2 check on 10 to 20 Tunisian fires instead of one, with Dice plotted against fire size
 - [ ] Three training seeds and bootstrap confidence intervals on every headline number
 - [ ] Independent labels for small fires (checked perimeters or shapes derived from FIRMS), so the evaluation does not rest on MODIS alone
