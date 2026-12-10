@@ -231,8 +231,15 @@ def score(y, p):
     return roc_auc_score(y, p), average_precision_score(y, p)
 
 
+def top10(y, p):
+    """Flag the 10% highest-scored cell-months: share of real fires caught, and how much better than guessing."""
+    k = max(1, int(round(0.10 * len(p))))
+    hit = y.to_numpy()[np.argsort(-p)[:k]].sum()
+    return hit / y.sum(), (hit / k) / y.mean()
+
+
 def cv(feats, splits):
-    roc, pr = [], []
+    roc, pr, rec, lift = [], [], [], []
     for tr_i, te_i in splits:
         a, b = table.iloc[tr_i], table.iloc[te_i]
         if b["fire"].sum() == 0:
@@ -240,7 +247,9 @@ def cv(feats, splits):
         p = rf(0, N_EST).fit(a[feats], a["fire"]).predict_proba(b[feats])[:, 1]
         r, q = score(b["fire"], p)
         roc.append(r); pr.append(q)
-    return np.mean(roc), np.mean(pr), np.std(pr)
+        rc, lf = top10(b["fire"], p)
+        rec.append(rc); lift.append(lf)
+    return np.mean(roc), np.mean(pr), np.std(pr), np.mean(rec), np.mean(lift)
 
 
 random_splits = list(KFold(5, shuffle=True, random_state=0).split(table))
@@ -252,9 +261,10 @@ schemes = {"Random 5-fold": random_splits, "Spatial 5-fold (unseen places)": spa
 rows = []
 for fname, feats in sets.items():
     for sname, splits in schemes.items():
-        roc, pr, sd = cv(feats, splits)
-        rows.append({"features": fname, "scheme": sname, "ROC_AUC": roc, "PR_AUC": pr, "PR_AUC_std_over_folds": sd})
-        print(f"{fname:42s} | {sname:30s} | ROC {roc:.3f}  PR {pr:.3f} (+/- {sd:.3f})")
+        roc, pr, sd, rec, lift = cv(feats, splits)
+        rows.append({"features": fname, "scheme": sname, "ROC_AUC": roc, "PR_AUC": pr, "PR_AUC_std_over_folds": sd,
+                     "top10pct_recall": rec, "top10pct_lift": lift})
+        print(f"{fname:42s} | {sname:30s} | ROC {roc:.3f}  PR {pr:.3f} (+/- {sd:.3f}) | top 10% catches {rec:.0%} of fires ({lift:.1f}x guessing)")
 res = pd.DataFrame(rows).round(3)
 res.to_csv(OUT_CSV, index=False)
 base = table["fire"].mean()
