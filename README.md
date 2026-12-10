@@ -2,7 +2,7 @@
 
 An independent research project analyzing NASA Earth observation data to characterize wildfire patterns in Tunisia, model fire risk, and automatically map burned areas with deep learning.
 
-**Status:** In progress. The live fire map, the historical VIIRS and MODIS analysis, the fire-risk models (weather, vegetation, spatial validation) and a first U-Net for burned-area mapping are done. A Sentinel-2 burn-severity case study and a technical report ([REPORT.md](REPORT.md)) are done. Results are preliminary: the burned-area model is far below its target accuracy and small fires remain the main open problem. 🚧
+**Status:** In progress. The live fire map, the historical VIIRS and MODIS analysis, the fire-risk models (weather, vegetation, spatial validation) and a first U-Net for burned-area mapping are done. A Sentinel-2 burn-severity case study and a technical report ([REPORT.md](REPORT.md)) are done. **Phase 6 (strengthening the study) is under way.** Results are preliminary: the burned-area model is far below its target accuracy and small fires remain the main open problem. 🚧
 
 ## Headline results
 
@@ -146,6 +146,16 @@ Result: VIIRS 57,879 raw detections reduced to 19,753; MODIS 7,488 reduced to 6,
 **Phase 5: Write-up**
 - [x] Burned-area maps, technical report ([REPORT.md](REPORT.md)) and interactive maps
 
+**Phase 6: Strengthening the study** (in progress, target: end of summer 2027)
+- [ ] Random vs spatial vs time-based cross-validation for the risk model, to measure how much a random split flatters it (`src/cv_random_vs_spatial.py`)
+- [ ] Sentinel-2 check on 10 to 20 Tunisian fires instead of one, with Dice plotted against fire size
+- [ ] Three training seeds and bootstrap confidence intervals on every headline number
+- [ ] Independent labels for small fires (checked perimeters or shapes derived from FIRMS), so the evaluation does not rest on MODIS alone
+- [ ] A 20 m Sentinel-2 U-Net, only with labels that are not computed from the same bands
+- [ ] Packaging: short abstract and limitations at the top of this README, pinned `requirements.txt`, one script that reproduces the headline table, a Zenodo DOI (cleaned hotspot list and outputs only, no raw NASA data)
+
+Done means: Dice reported with uncertainty and against fire size, at least one small-fire result that does not rely on MODIS labels, and someone outside the project has read the write-up.
+
 ## Project structure
 
 ```
@@ -169,6 +179,7 @@ Result: VIIRS 57,879 raw detections reduced to 19,753; MODIS 7,488 reduced to 6,
 │   ├── train_risk_v2.py     # Risk model with vegetation features and spatial cross-validation
 │   ├── train_unet.py        # U-Net burned-area segmentation vs Random Forest and dNBR
 │   ├── burned_area_by_year.py # Burned area per year in Tunisia vs VIIRS counts
+│   ├── cv_random_vs_spatial.py # Same risk model scored with random, spatial and time-based splits
 │   ├── case_study_s2.py     # Sentinel-2 dNBR case study on one fire
 │   └── check_hotspots.py    # Lists the most-repeated detection cells (fixed-source check)
 ├── data/                    # Downloaded data (not tracked by git)
@@ -234,6 +245,7 @@ python src/fetch_terrain.py      # elevation, slope, aspect (about 60 MB)
 python src/train_risk_v2.py      # vegetation features and spatial cross-validation
 python src/train_unet.py         # about 25 minutes on a laptop CPU
 python src/burned_area_by_year.py # burned area per year vs VIIRS counts
+python src/cv_random_vs_spatial.py  # random vs spatial vs time-split evaluation (about 10 to 20 minutes)
 python src/case_study_s2.py      # Sentinel-2 case study (reads a small window from a public archive, no account)
 ```
 

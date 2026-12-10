@@ -1,0 +1,10 @@
+features,scheme,ROC_AUC,PR_AUC,PR_AUC_std_over_folds
+Environment only,Random 5-fold,0.844,0.233,0.014
+Environment only,Spatial 5-fold (unseen places),0.763,0.106,0.027
+Environment only,Time split (unseen years),0.779,0.126,0.0
+Environment + coordinates,Random 5-fold,0.855,0.254,0.018
+Environment + coordinates,Spatial 5-fold (unseen places),0.78,0.13,0.039
+Environment + coordinates,Time split (unseen years),0.798,0.146,0.0
+Environment + coordinates + fire history,Random 5-fold,0.856,0.25,0.015
+Environment + coordinates + fire history,Spatial 5-fold (unseen places),0.799,0.156,0.048
+Environment + coordinates + fire history,Time split (unseen years),0.805,0.146,0.0
