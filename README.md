@@ -153,9 +153,18 @@ Result: VIIRS 57,879 raw detections reduced to 19,753; MODIS 7,488 reduced to 6,
 - [ ] Three training seeds and bootstrap confidence intervals on every headline number
 - [ ] Independent labels for small fires (checked perimeters or shapes derived from FIRMS), so the evaluation does not rest on MODIS alone
 - [ ] A 20 m Sentinel-2 U-Net, only with labels that are not computed from the same bands
+- [ ] Gradient boosting (LightGBM or XGBoost) tuned with spatial cross-validation, compared with the Random Forest
+- [ ] Calibrated risk probabilities (calibration curves)
 - [ ] Packaging: short abstract and limitations at the top of this README, pinned `requirements.txt`, one script that reproduces the headline table, a Zenodo DOI (cleaned hotspot list and outputs only, no raw NASA data)
 
 Done means: Dice reported with uncertainty and against fire size, at least one small-fire result that does not rely on MODIS labels, and someone outside the project has read the write-up.
+
+**Phase 7: Vegetation recovery after fire** (planned)
+- [ ] Select burned patches in Tunisia above a minimum size, with matched unburned control pixels (similar elevation, slope and pre-fire vegetation)
+- [ ] NDVI of burned minus control over the 36 months after the fire
+- [ ] Does recovery depend on burn season, slope, aspect or pre-fire vegetation?
+- [ ] Check a few fires against Sentinel-2
+- [ ] Write-up with limitations (500 m pixels, few large fires)
 
 ## Project structure
 
